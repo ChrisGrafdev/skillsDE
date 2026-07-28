@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Matt Pocock Skills (DE)"
+  short_description: "Ein Repo für die Skills konfigurieren"
+policy:
+  allow_implicit_invocation: false

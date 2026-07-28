@@ -1,6 +1,6 @@
 # Personal
 
-Skills tied to my own setup, not promoted in the plugin.
+Skills, die an ein persönliches Setup gebunden sind — nicht im Plugin ausgeliefert.
 
-- **[edit-article](./edit-article/SKILL.md)** — Edit and improve articles by restructuring sections, improving clarity, and tightening prose.
-- **[obsidian-vault](./obsidian-vault/SKILL.md)** — Search, create, and manage notes in an Obsidian vault with wikilinks and index notes.
+- **[edit-article-de](./edit-article-de/SKILL.md)** — Überarbeitet und verbessert Artikel, indem Abschnitte neu strukturiert, die Klarheit erhöht und die Prosa gestrafft wird.
+- **[obsidian-vault-de](./obsidian-vault-de/SKILL.md)** — Sucht, erstellt und verwaltet Notizen in einem Obsidian-Vault mit Wikilinks und Index-Notizen.

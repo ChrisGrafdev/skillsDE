@@ -1,0 +1,3 @@
+interface:
+  display_name: "Migrate to Shoehorn (DE)"
+  short_description: "Testzusicherungen durch shoehorn ersetzen"

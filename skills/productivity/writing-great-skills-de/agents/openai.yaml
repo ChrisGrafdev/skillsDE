@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Great Skills (DE)"
+  short_description: "Prinzipien für vorhersagbare Skills"
+policy:
+  allow_implicit_invocation: false

@@ -1,18 +1,18 @@
-# Productivity
+# Produktivität
 
-General workflow tools, not code-specific.
+Allgemeine Arbeitswerkzeuge, nicht codespezifisch.
 
 ## User-invoked
 
-Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
+Nur erreichbar, wenn du sie tippst (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
 
-- **[grill-me](./grill-me/SKILL.md)** — Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved.
-- **[handoff](./handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work.
-- **[teach](./teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[writing-great-skills](./writing-great-skills/SKILL.md)** — Reference for writing and editing skills well: the vocabulary and principles that make a skill predictable.
+- **[grill-me-de](./grill-me-de/SKILL.md)** — Lass dich unerbittlich zu einem Plan oder Entwurf interviewen, bis jeder Zweig des Entscheidungsbaums aufgelöst ist.
+- **[handoff-de](./handoff-de/SKILL.md)** — Verdichtet das laufende Gespräch zu einem Übergabedokument, damit ein anderer Agent die Arbeit fortsetzen kann.
+- **[teach-de](./teach-de/SKILL.md)** — Bringt dem Nutzer über mehrere Sitzungen eine neue Fähigkeit oder ein Konzept bei und nutzt dabei das aktuelle Verzeichnis als zustandsbehafteten Lern-Arbeitsbereich.
+- **[writing-great-skills-de](./writing-great-skills-de/SKILL.md)** — Referenz dafür, Skills gut zu schreiben und zu überarbeiten: das Vokabular und die Prinzipien, die einen Skill vorhersagbar machen.
 
 ## Model-invoked
 
-Model- or user-reachable (rich trigger phrasing so the model can reach for them).
+Vom Modell oder vom Nutzer erreichbar (reiche Auslöser-Formulierung, damit das Modell danach greifen kann).
 
-- **[grilling](./grilling/SKILL.md)** — Interview the user relentlessly about a plan, decision, or idea until every branch of the decision tree is resolved.
+- **[grilling-de](./grilling-de/SKILL.md)** — Interviewt den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder einer Idee, bis jeder Zweig des Entscheidungsbaums aufgelöst ist.

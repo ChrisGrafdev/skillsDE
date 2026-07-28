@@ -1,10 +1,10 @@
-# Explicit `/setup-matt-pocock-skills` pointer only for hard dependencies
+# Ausdrücklicher Verweis auf `/setup-matt-pocock-skills-de` nur bei harten Abhängigkeiten
 
-Engineering skills depend on per-repo config (issue tracker, triage label vocabulary, domain doc layout) seeded by `/setup-matt-pocock-skills`. Some skills cannot meaningfully function without that config — they have to publish to a specific issue tracker or apply a specific label string. Others only use it to sharpen output (vocabulary, ADR awareness) and degrade gracefully without it.
+Engineering-Skills hängen von einer Konfiguration je Repo ab (Issue-Tracker, Vokabular der Triage-Labels, Layout der Domänen-Doku), die `/setup-matt-pocock-skills-de` sät. Manche Skills können ohne diese Konfiguration nicht sinnvoll funktionieren — sie müssen in einen bestimmten Issue-Tracker veröffentlichen oder einen bestimmten Label-String vergeben. Andere nutzen sie nur, um ihre Ausgabe zu schärfen (Vokabular, ADR-Bewusstsein), und werden ohne sie lediglich unschärfer.
 
-We split these into **hard-dependency** and **soft-dependency** skills:
+Wir teilen das in Skills mit **harter** und mit **weicher Abhängigkeit**:
 
-- **Hard dependency** (`to-tickets`, `to-spec`, `triage`) — include an explicit one-liner: _"… should have been provided to you — run `/setup-matt-pocock-skills` if not."_ Without the mapping, output is wrong, not just fuzzy.
-- **Soft dependency** (`diagnose`, `tdd`, `improve-codebase-architecture`) — reference "the project's domain glossary" and "ADRs in the area you're touching" in vague prose only. If the docs aren't there, the skill still works; output is just less sharp.
+- **Harte Abhängigkeit** (`to-tickets-de`, `to-spec-de`, `triage-de`) — enthalten einen ausdrücklichen Einzeiler: _„… sollte dir bereitgestellt worden sein — führe sonst `/setup-matt-pocock-skills-de` aus."_ Ohne die Zuordnung ist die Ausgabe falsch, nicht bloß unscharf.
+- **Weiche Abhängigkeit** (`diagnose`, `tdd-de`, `improve-codebase-architecture-de`) — verweisen nur in vager Prosa auf „das Domänen-Glossar des Projekts" und „die ADRs in dem Bereich, den du anfasst". Fehlt die Doku, funktioniert der Skill trotzdem; die Ausgabe ist nur weniger scharf.
 
-The split keeps soft-dependency skills token-light and avoids cargo-culting the setup pointer into places where it isn't load-bearing.
+Die Trennung hält Skills mit weicher Abhängigkeit token-leicht und verhindert, dass der Setup-Verweis in Stellen kopiert wird, an denen er nichts trägt.

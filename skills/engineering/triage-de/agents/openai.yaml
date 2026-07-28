@@ -1,0 +1,5 @@
+interface:
+  display_name: "Triage (DE)"
+  short_description: "Issues durch die Triage-Rollen bewegen"
+policy:
+  allow_implicit_invocation: false

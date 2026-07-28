@@ -1,20 +1,22 @@
-# Model-invoked vs user-invoked
+# Model-invoked vs. user-invoked
 
-Every `SKILL.md` in this repo is a skill. The one axis that splits them is **invocation** — who can reach it:
+Jede `SKILL.md` in diesem Repo ist ein Skill. Die eine Achse, die sie trennt, ist die **Invocation** — wer sie erreichen kann:
 
-- **User-invoked** — reachable **only by the human typing its name**. Set `disable-model-invocation: true` in the frontmatter (Claude Code) and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The `description` is **human-facing**: a one-line summary read by a person browsing slash-commands. Strip trigger lists ("Use when the user says…").
-- **Model-invoked** — reachable by **model or user**. The default: omit `disable-model-invocation` and the `policy` block from `agents/openai.yaml`. The `description` is **model-facing** and keeps rich trigger phrasing ("Use when the user wants…, mentions…, asks for…") so auto-invocation fires. The test for whether a skill should stay model-invoked: _could the model usefully reach for this autonomously?_ (Reuse is the reason to extract a skill, not the test.)
+- **User-invoked** — erreichbar **nur, wenn der Mensch den Namen tippt**. Setze `disable-model-invocation: true` im Frontmatter (Claude Code) und `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). Die `description` ist **menschengerichtet**: eine einzeilige Zusammenfassung, die jemand liest, der durch die Slash-Befehle blättert. Streiche Auslöser-Listen („Nutze diesen Skill, wenn der Nutzer …").
+- **Model-invoked** — erreichbar **vom Modell oder vom Nutzer**. Der Standard: Lass `disable-model-invocation` und den `policy`-Block in `agents/openai.yaml` weg. Die `description` ist **modellgerichtet** und behält reiche Auslöser-Formulierungen („Nutze diesen Skill, wenn der Nutzer … will, … erwähnt, nach … fragt"), damit die automatische Auswahl greift. Der Test, ob ein Skill model-invoked bleiben soll: _Könnte das Modell sinnvollerweise eigenständig danach greifen?_ (Wiederverwendung ist der Grund, einen Skill herauszulösen, nicht der Test.)
 
-Each harness excludes a user-invoked skill from the model's reach in its own way, so nothing but the human can fire it — no other skill can. A user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.
+Jeder Harness nimmt einem user-invoked Skill die Reichweite des Modells auf seine eigene Art, sodass nichts außer dem Menschen ihn auslösen kann — auch kein anderer Skill. Ein user-invoked Skill darf model-invoked Skills aufrufen, aber nie einen anderen user-invoked Skill.
 
-Every skill also carries an `agents/openai.yaml` beside its `SKILL.md`. It holds Codex UI metadata — `interface.display_name` and `interface.short_description` for the skill picker — and, for user-invoked skills, the `policy.allow_implicit_invocation: false` that pairs with `disable-model-invocation`. Keep the two in sync: a skill is user-invoked in both harnesses or neither.
+Jeder Skill trägt außerdem eine `agents/openai.yaml` neben seiner `SKILL.md`. Sie hält die Codex-UI-Metadaten — `interface.display_name` und `interface.short_description` für die Skill-Auswahl — und, bei user-invoked Skills, das `policy.allow_implicit_invocation: false`, das zu `disable-model-invocation` gehört. Halte die beiden im Gleichstand: Ein Skill ist in beiden Harnesses user-invoked oder in keinem.
 
-Bucket `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**.
+In dieser deutschen Fassung trägt `display_name` zusätzlich das Kürzel `(DE)`, damit sich der Skill in der Codex-Auswahl vom englischen Original unterscheiden lässt.
 
-## Dependencies between them
+Die Bucket-`README.md`s und das oberste `README.md` gruppieren die Einträge nach **User-invoked** und **Model-invoked**.
 
-Dependencies are expressed as **`/skill`-style prose invocation** ("Run the `/grilling` skill"), not deep `../other-skill/FILE.md` cross-references. Shared reference docs live inside the skill that owns them; other skills reach that material by invoking the skill, not by linking across folders.
+## Abhängigkeiten zwischen ihnen
 
-## Passive vs active domain work
+Abhängigkeiten werden als **Prosa-Aufruf im `/skill`-Stil** ausgedrückt („Führe den Skill `/grilling-de` aus"), nicht als tiefe Querverweise vom Typ `../anderer-skill/DATEI.md`. Geteilte Referenzdokumente leben in dem Skill, dem sie gehören; andere Skills erreichen dieses Material, indem sie den Skill aufrufen, nicht indem sie über Ordner hinweg verlinken.
 
-Merely _reading_ `CONTEXT.md` for vocabulary is a one-line prose pointer, not the `domain-modeling` skill. Only the active build/sharpen discipline (challenge terms, edge-case scenarios, write ADRs, update `CONTEXT.md` inline) is `domain-modeling`.
+## Passive vs. aktive Domänenarbeit
+
+Bloß `CONTEXT.md` für Vokabular zu _lesen_, ist ein einzeiliger Prosa-Hinweis und nicht der Skill `domain-modeling-de`. Nur die aktive Bau- und Schärfdisziplin (Begriffe hinterfragen, Randfall-Szenarien, ADRs schreiben, `CONTEXT.md` laufend aktualisieren) ist `domain-modeling-de`.

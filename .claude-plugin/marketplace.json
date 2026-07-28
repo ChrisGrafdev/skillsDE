@@ -1,17 +1,19 @@
 {
-  "name": "mattpocock",
+  "name": "chrisgrafdev-skills-de",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "ChrisGrafdev",
+    "url": "https://github.com/ChrisGrafdev/skillsDE"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "Deutsche Fassung von Matt Pococks Skills für echte Entwicklungsarbeit, als installierbares Claude-Code-Plugin.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "mattpocock-skills-de",
       "source": "./",
-      "description": "Matt Pocock's agent skills for real engineering — grilling, spec/ticket flows, TDD, code review, domain modelling and more.",
+      "description": "Deutsche Fassung von Matt Pococks Agent-Skills für echte Entwicklungsarbeit — Grilling, Spec- und Ticket-Abläufe, TDD, Code Review, Domain Modeling und mehr.",
       "category": "engineering",
       "keywords": [
+        "deutsch",
+        "german",
         "engineering",
         "skills",
         "tdd",

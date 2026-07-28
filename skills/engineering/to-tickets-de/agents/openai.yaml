@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Tickets (DE)"
+  short_description: "Einen Plan in Tracer-Bullet-Tickets zerlegen"
+policy:
+  allow_implicit_invocation: false

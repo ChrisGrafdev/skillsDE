@@ -1,6 +1,8 @@
 # Deprecated
 
-Skills I no longer use.
+Skills, die nicht mehr genutzt werden.
+
+> **Nicht übersetzt.** Diese Skills sind ausgemustert, bleiben in der englischen Originalfassung und tragen deshalb keinen `-de`-Suffix. Sie werden weder vom Plugin noch von `scripts/link-skills.sh` ausgeliefert.
 
 - **[design-an-interface](./design-an-interface/SKILL.md)** — Generate multiple radically different interface designs for a module using parallel sub-agents.
 - **[qa](./qa/SKILL.md)** — Interactive QA session where user reports bugs conversationally and the agent files GitHub issues.

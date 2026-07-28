@@ -1,5 +1,5 @@
 <p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
+  <a href="https://github.com/mattpocock/skills">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
       <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
@@ -8,221 +8,215 @@
   </a>
 </p>
 
-# Skills For Real Engineers
+# Skills für echte Entwickler — deutsche Fassung
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+> **Deutsche Übersetzung von [`mattpocock/skills`](https://github.com/mattpocock/skills) von Matt Pocock (MIT-Lizenz).**
+> Jeder Skill trägt den Suffix `-de`, damit er sich nach der Installation vom englischen Original unterscheiden lässt — du kannst beide Sets nebeneinander installieren. Die Skill-Namen selbst bleiben englisch: Eigennamen wie `grilling` oder `wayfinder` verlieren durch erzwungene Eindeutschung ihre Wiedererkennbarkeit. Alles andere — Anweisungen, Doku, Begriffe — ist auf Deutsch.
 
-My agent skills that I use every day to do real engineering - not vibe coding.
+Agent-Skills für echte Entwicklungsarbeit — kein Vibe Coding.
 
-Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
+Echte Anwendungen zu entwickeln ist schwer. Ansätze wie GSD, BMAD und Spec-Kit wollen helfen, indem sie den Prozess übernehmen. Dabei nehmen sie dir aber die Kontrolle und machen Fehler im Prozess schwer auflösbar.
 
-These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
+Diese Skills sind bewusst klein, leicht anpassbar und kombinierbar. Sie funktionieren mit jedem Modell. Sie beruhen auf jahrzehntelanger Entwicklungserfahrung. Bastle daran herum. Mach sie zu deinen eigenen. Viel Freude damit.
 
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
+## Installation (30 Sekunden)
 
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
+Zwei Wege hinein, zwei Philosophien. **Das [Claude-Code-Plugin](https://code.claude.com/docs/en/plugins)** installiert das ganze Set als verwaltetes, schreibgeschütztes Bündel, das sich aktualisiert, wenn hier etwas ausgeliefert wird — du abonnierst, statt zu forken. **Der [skills.sh](https://skills.sh)-Installer** kopiert bearbeitbare Skill-Dateien in dein Projekt, sodass du daran herumbasteln und sie dir zu eigen machen kannst. Nimm einen von beiden — installierst du beide, hast du jeden Skill doppelt.
 
-## Installation (30-second setup)
-
-Two ways in, two philosophies. **The [Claude Code plugin](https://code.claude.com/docs/en/plugins)** installs the whole set as a managed, read-only bundle that updates when I ship — you subscribe rather than fork. **[skills.sh](https://skills.sh/mattpocock/skills)** copies editable skill files into your project, so you can hack on them and make them your own. Pick one — installing both leaves you with every skill twice.
-
-### 1. Get the skills
+### 1. Skills holen
 
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-```bash
-claude plugins install mattpocock-skills
-```
-
-Or, from inside a session:
+Dieser Fork ist sein eigener Marketplace. Füge ihn einmalig hinzu und installiere dann das Plugin:
 
 ```
-/plugin install mattpocock-skills
+/plugin marketplace add ChrisGrafdev/skillsDE
+/plugin install mattpocock-skills-de
 ```
 
-It's in Claude Code's official marketplace, so there's nothing to add first, and updates arrive automatically.
+Danach kommen Aktualisierungen automatisch. (Das englische Original liegt in Claude Codes offiziellem Marketplace und heißt `mattpocock-skills` — die beiden Plugins tragen verschiedene Namen und lassen sich parallel installieren.)
 
 </details>
 
 <details>
-<summary><strong>Codex, and other agents</strong></summary>
+<summary><strong>Codex und andere Agenten</strong></summary>
 
 ```bash
-npx skills@latest add mattpocock/skills
+npx skills@latest add ChrisGrafdev/skillsDE
 ```
 
-Pick the skills you want, and which coding agents to install them on. **The installer lets you choose which skills to take — make sure `setup-matt-pocock-skills` is one of them.**
+Wähle die Skills, die du willst, und die Coding-Agenten, auf denen sie installiert werden sollen. **Der Installer lässt dich auswählen — achte darauf, dass `setup-matt-pocock-skills-de` dabei ist.**
 
-A native Codex plugin is on the roadmap — see [`.agents/adr/0002-ship-as-a-claude-code-plugin.md`](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+Ein natives Codex-Plugin steht auf der Roadmap — siehe [`.agents/adr/0002-ship-as-a-claude-code-plugin.md`](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
 
 </details>
 
 <details>
-<summary><strong>For tinkerers</strong></summary>
+<summary><strong>Für Bastler</strong></summary>
 
-Use the same installer, on any agent — including Claude Code:
+Nutze denselben Installer auf jedem Agenten — auch auf Claude Code:
 
 ```bash
-npx skills@latest add mattpocock/skills
+npx skills@latest add ChrisGrafdev/skillsDE
 ```
 
-It writes the skills into your repo as ordinary files you own and can edit. Nothing updates behind your back; pull my latest changes when you want them with `npx skills update`.
+Er schreibt die Skills als gewöhnliche Dateien in dein Repo, die dir gehören und die du bearbeiten kannst. Nichts aktualisiert sich hinter deinem Rücken; hol dir die neuesten Änderungen, wann du willst, mit `npx skills update`.
 
 </details>
 
-### 2. Run `/setup-matt-pocock-skills`
+### 2. `/setup-matt-pocock-skills-de` ausführen
 
-In your agent, run it once per repo. It will:
+Führ es in deinem Agenten einmal pro Repo aus. Es wird:
 
-- Ask you which issue tracker you want to use (GitHub, Linear, or local files)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
-- Ask you where you want to save any docs we create
+- dich fragen, welchen Issue-Tracker du nutzen willst (GitHub, Linear oder lokale Dateien)
+- dich fragen, welche Labels du bei der Triage vergibst (`/triage-de` nutzt Labels)
+- dich fragen, wo erzeugte Doku gespeichert werden soll
 
-### 3. Bam - you're ready to go.
+### 3. Fertig — es kann losgehen.
 
-## Why These Skills Exist
+## Warum es diese Skills gibt
 
-I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.
+Diese Skills beheben verbreitete Fehlermodi, die bei Claude Code, Codex und anderen Coding-Agenten auftreten.
 
-### #1: The Agent Didn't Do What I Want
+### #1: Der Agent hat nicht das getan, was ich wollte
 
-> "No-one knows exactly what they want"
+> „Niemand weiß genau, was er will."
 >
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
+> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.de/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
 
-**The Problem**. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all.
+**Das Problem.** Der häufigste Fehlermodus in der Softwareentwicklung ist mangelnde Abstimmung. Du denkst, der Entwickler weiß, was du willst. Dann siehst du, was gebaut wurde — und merkst, dass er dich überhaupt nicht verstanden hat.
 
-This is just the same in the AI age. There is a communication gap between you and the agent. The fix for this is a **grilling session** - getting the agent to ask you detailed questions about what you're building.
+Im KI-Zeitalter ist das genauso. Zwischen dir und dem Agenten klafft eine Kommunikationslücke. Die Behebung ist eine **Grilling-Sitzung** — du bringst den Agenten dazu, dir detaillierte Fragen zu dem zu stellen, was du baust.
 
-**The Fix** is to use:
+**Die Behebung** besteht darin, Folgendes zu nutzen:
 
-- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) - for non-code uses
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) - same as [`/grill-me`](./skills/productivity/grill-me/SKILL.md), but adds more goodies (see below)
+- [`/grill-me-de`](./skills/productivity/grill-me-de/SKILL.md) — für Zwecke ohne Code
+- [`/grill-with-docs-de`](./skills/engineering/grill-with-docs-de/SKILL.md) — dasselbe wie [`/grill-me-de`](./skills/productivity/grill-me-de/SKILL.md), aber mit mehr Extras (siehe unten)
 
-These are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.
+Das sind die beliebtesten Skills des Sets. Sie helfen dir, dich vor dem Start mit dem Agenten abzustimmen und gründlich über die anstehende Änderung nachzudenken. Nutze sie _jedes_ Mal, wenn du etwas ändern willst.
 
-### #2: The Agent Is Way Too Verbose
+### #2: Der Agent ist viel zu geschwätzig
 
-> With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model.
+> Mit einer Ubiquitous Language entstammen sowohl die Gespräche der Entwickler als auch die Ausdrücke im Code demselben Domänenmodell.
 >
-> Eric Evans, [Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)
+> Eric Evans, [Domain-Driven Design](https://www.amazon.de/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)
 
-**The Problem**: At the start of a project, devs and the people they're building the software for (the domain experts) are usually speaking different languages.
+**Das Problem**: Zu Beginn eines Projekts sprechen Entwickler und die Menschen, für die sie die Software bauen (die Domänenexperten), meist verschiedene Sprachen.
 
-I felt the same tension with my agents. Agents are usually dropped into a project and asked to figure out the jargon as they go. So they use 20 words where 1 will do.
+Dieselbe Spannung gibt es mit Agenten. Agenten werden üblicherweise in ein Projekt geworfen und sollen den Fachjargon nebenbei erschließen. Also nutzen sie 20 Wörter, wo eines reichen würde.
 
-**The Fix** for this is a shared language. It's a document that helps agents decode the jargon used in the project.
+**Die Behebung** ist eine gemeinsame Sprache: ein Dokument, das Agenten hilft, den Jargon des Projekts zu entschlüsseln.
 
 <details>
 <summary>
-Example
+Beispiel
 </summary>
 
-Here's an example [`CONTEXT.md`](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md), from my `course-video-manager` repo. Which one is easier to read?
+Hier ein Beispiel für eine [`CONTEXT.md`](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) aus dem Repo `course-video-manager`. Was liest sich leichter?
 
-- **BEFORE**: "There's a problem when a lesson inside a section of a course is made 'real' (i.e. given a spot in the file system)"
-- **AFTER**: "There's a problem with the materialization cascade"
+- **VORHER**: „Es gibt ein Problem, wenn eine Lektion in einem Abschnitt eines Kurses ‚echt' gemacht wird (also einen Platz im Dateisystem bekommt)"
+- **NACHHER**: „Es gibt ein Problem mit der Materialisierungskaskade"
 
-This concision pays off session after session.
+Diese Knappheit zahlt sich Sitzung um Sitzung aus.
 
 </details>
 
-This is built into [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md). It's a grilling session, but that helps you build a shared language with the AI, and document hard-to-explain decisions in ADR's.
+Das ist in [`/grill-with-docs-de`](./skills/engineering/grill-with-docs-de/SKILL.md) eingebaut. Es ist eine Grilling-Sitzung, die dir hilft, eine gemeinsame Sprache mit der KI aufzubauen und schwer erklärbare Entscheidungen in ADRs festzuhalten.
 
-It's hard to explain how powerful this is. It might be the single coolest technique in this repo. Try it, and see.
+Wie kraftvoll das ist, lässt sich schwer vermitteln. Es ist vielleicht die coolste Technik in diesem Repo. Probier es aus.
 
 > [!TIP]
-> A shared language has many other benefits than reducing verbosity:
+> Eine gemeinsame Sprache hat weit mehr Nutzen, als Geschwätzigkeit zu senken:
 >
-> - **Variables, functions and files are named consistently**, using the shared language
-> - As a result, the **codebase is easier to navigate** for the agent
-> - The agent also **spends fewer tokens on thinking**, because it has access to a more concise language
+> - **Variablen, Funktionen und Dateien werden konsistent benannt**, in der gemeinsamen Sprache
+> - Dadurch ist die **Codebase für den Agenten leichter zu navigieren**
+> - Der Agent **verbraucht außerdem weniger Token beim Denken**, weil ihm eine knappere Sprache zur Verfügung steht
 
-### #3: The Code Doesn't Work
+### #3: Der Code funktioniert nicht
 
-> "Always take small, deliberate steps. The rate of feedback is your speed limit. Never take on a task that’s too big."
+> „Mach immer kleine, bewusste Schritte. Die Rate deines Feedbacks ist dein Tempolimit. Nimm dir nie eine Aufgabe vor, die zu groß ist."
 >
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
+> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.de/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
 
-**The Problem**: Let's say that you and the agent are aligned on what to build. What happens when the agent _still_ produces crap?
+**Das Problem**: Angenommen, du und der Agent seid euch einig, was zu bauen ist. Was, wenn der Agent _trotzdem_ Mist produziert?
 
-It's time to look at your feedback loops. Without feedback on how the code it produces actually runs, the agent will be flying blind.
+Dann ist es Zeit, sich die Feedback-Schleifen anzusehen. Ohne Rückmeldung darüber, wie der erzeugte Code tatsächlich läuft, fliegt der Agent blind.
 
-**The Fix**: You need the usual tranche of feedback loops: static types, browser access, and automated tests.
+**Die Behebung**: Du brauchst die übliche Reihe von Feedback-Schleifen: statische Typen, Browser-Zugriff und automatisierte Tests.
 
-For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test. This helps give the agent a consistent level of feedback that results in far better code.
+Bei automatisierten Tests ist eine Rot-Grün-Refactor-Schleife entscheidend. Dabei schreibt der Agent zuerst einen fehlschlagenden Test und bringt ihn dann zum Bestehen. Das gibt dem Agenten ein gleichmäßiges Maß an Rückmeldung — und führt zu deutlich besserem Code.
 
-I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot into any project. It encourages red-green-refactor and gives the agent plenty of guidance on what makes good and bad tests.
+Dafür gibt es den Skill **[`/tdd-de`](./skills/engineering/tdd-de/SKILL.md)**, den du in jedes Projekt einsetzen kannst. Er drängt auf Rot-Grün-Refactor und gibt dem Agenten reichlich Orientierung, was gute und schlechte Tests ausmacht.
 
-For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a simple loop.
+Fürs Debuggen gibt es außerdem den Skill **[`/diagnosing-bugs-de`](./skills/engineering/diagnosing-bugs-de/SKILL.md)**, der bewährte Debugging-Praktiken in eine einfache Schleife packt.
 
-### #4: We Built A Ball Of Mud
+### #4: Wir haben einen Ball aus Schlamm gebaut
 
-> "Invest in the design of the system _every day_."
+> „Investiere _jeden Tag_ in den Entwurf des Systems."
 >
-> Kent Beck, [Extreme Programming Explained](https://www.amazon.co.uk/Extreme-Programming-Explained-Embrace-Change/dp/0321278658)
+> Kent Beck, [Extreme Programming Explained](https://www.amazon.de/Extreme-Programming-Explained-Embrace-Change/dp/0321278658)
 
-> "The best modules are deep. They allow a lot of functionality to be accessed through a simple interface."
+> „Die besten Module sind tief. Sie machen viel Funktionalität über eine einfache Schnittstelle zugänglich."
 >
-> John Ousterhout, [A Philosophy Of Software Design](https://www.amazon.co.uk/Philosophy-Software-Design-2nd/dp/173210221X)
+> John Ousterhout, [A Philosophy Of Software Design](https://www.amazon.de/Philosophy-Software-Design-2nd/dp/173210221X)
 
-**The Problem**: Most apps built with agents are complex and hard to change. Because agents can radically speed up coding, they also accelerate software entropy. Codebases get more complex at an unprecedented rate.
+**Das Problem**: Die meisten mit Agenten gebauten Anwendungen sind komplex und schwer zu ändern. Weil Agenten das Programmieren radikal beschleunigen, beschleunigen sie auch die Software-Entropie. Codebases werden in nie dagewesenem Tempo komplexer.
 
-**The Fix** for this is a radical new approach to AI-powered development: caring about the design of the code.
+**Die Behebung** ist ein radikal anderer Ansatz für KI-gestützte Entwicklung: sich um den Entwurf des Codes zu kümmern.
 
-This is built in to every layer of these skills:
+Das steckt in jeder Schicht dieser Skills:
 
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you're touching before creating a spec
+- [`/to-spec-de`](./skills/engineering/to-spec-de/SKILL.md) fragt dich vor dem Erstellen einer Spec ab, welche Module du anfasst
 
-And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) helps you rescue a codebase that has become a ball of mud. I recommend running it on your codebase once every few days.
+Und entscheidend: [`/improve-codebase-architecture-de`](./skills/engineering/improve-codebase-architecture-de/SKILL.md) hilft dir, eine Codebase zu retten, die zum Ball aus Schlamm geworden ist. Empfehlenswert ist, es alle paar Tage über die eigene Codebase laufen zu lassen.
 
-### Summary
+### Zusammenfassung
 
-Software engineering fundamentals matter more than ever. These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career. Enjoy.
+Die Grundlagen des Software-Engineerings zählen mehr denn je. Diese Skills sind der Versuch, diese Grundlagen in wiederholbare Praktiken zu verdichten, damit du die besten Anwendungen deiner Laufbahn ausliefern kannst. Viel Freude damit.
 
-## Reference
+## Referenz
 
-These split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+Die Skills teilen sich entlang einer Achse — wer sie aufrufen kann. **User-invoked** Skills sind nur erreichbar, wenn du sie tippst (z. B. `/grill-me-de`); ihre Aufgabe ist das Orchestrieren. **Model-invoked** Skills kannst du aufrufen _oder_ der Agent greift automatisch danach, wenn die Aufgabe passt; sie halten die wiederverwendbare Disziplin. Ein user-invoked Skill darf model-invoked Skills aufrufen, aber nie einen anderen user-invoked.
 
 ### Engineering
 
-Skills I use daily for code work.
+Skills für die tägliche Arbeit am Code.
 
 **User-invoked**
 
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)** — Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** — Grilling session that also builds your project's domain model, sharpening terminology and updating `CONTEXT.md` and ADRs inline.
-- **[triage](./skills/engineering/triage/SKILL.md)** — Move issues through a state machine of triage roles.
-- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)** — Turn the current conversation into a spec and publish it to the issue tracker. No interview — just synthesizes what you've already discussed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges — written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of investigation tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
+- **[ask-matt-de](./skills/engineering/ask-matt-de/SKILL.md)** — Frag nach, welcher Skill oder Ablauf zu deiner Lage passt. Ein Router über die user-invoked Skills in diesem Repo.
+- **[grill-with-docs-de](./skills/engineering/grill-with-docs-de/SKILL.md)** — Grilling-Sitzung, die zugleich das Domänenmodell des Projekts baut, Begriffe schärft und `CONTEXT.md` sowie ADRs laufend aktualisiert.
+- **[triage-de](./skills/engineering/triage-de/SKILL.md)** — Bewegt Issues durch eine Zustandsmaschine von Triage-Rollen.
+- **[improve-codebase-architecture-de](./skills/engineering/improve-codebase-architecture-de/SKILL.md)** — Durchsucht eine Codebase nach Gelegenheiten zum Vertiefen, stellt sie als visuellen HTML-Bericht dar und grillt danach die von dir gewählte Gelegenheit durch.
+- **[setup-matt-pocock-skills-de](./skills/engineering/setup-matt-pocock-skills-de/SKILL.md)** — Konfiguriert dieses Repo für die Engineering-Skills (Issue-Tracker, Triage-Labels, Layout der Domänen-Doku). Einmal pro Repo ausführen, bevor die anderen Engineering-Skills genutzt werden.
+- **[to-spec-de](./skills/engineering/to-spec-de/SKILL.md)** — Verwandelt das laufende Gespräch in eine Spec und veröffentlicht sie im Issue-Tracker. Kein Interview — nur die Synthese des bereits Besprochenen.
+- **[to-tickets-de](./skills/engineering/to-tickets-de/SKILL.md)** — Zerlegt jeden Plan, jede Spec oder jedes Gespräch in Tracer-Bullet-Tickets, von denen jedes seine blockierenden Kanten deklariert — als Text in einer lokalen Datei oder als native Blocking-Verknüpfungen auf einem echten Tracker.
+- **[implement-de](./skills/engineering/implement-de/SKILL.md)** — Baut die Arbeit aus einer Spec oder einer Menge Tickets, treibt dabei `/tdd-de` an vorab vereinbarten Nähten und schließt vor dem Commit mit `/code-review-de` ab.
+- **[wayfinder-de](./skills/engineering/wayfinder-de/SKILL.md)** — Plant ein riesiges Arbeitspaket, größer als eine Agenten-Sitzung fassen kann, als gemeinsame Map von Untersuchungs-Tickets im Issue-Tracker — und löst sie eines nach dem anderen auf, bis der Weg zum Ziel klar ist.
 
 **Model-invoked**
 
-- **[prototype](./skills/engineering/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a runnable terminal app for state/logic questions, or several radically different UI variations toggleable from one route.
-- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: reproduce → minimise → hypothesise → instrument → fix → regression-test.
-- **[research](./skills/engineering/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./skills/engineering/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
-- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `CONTEXT.md` and ADRs inline.
-- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** — Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/PRD?), run as parallel sub-agents so neither pollutes the other.
-- **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`.
+- **[prototype-de](./skills/engineering/prototype-de/SKILL.md)** — Baut einen Wegwerf-Prototyp, um eine Entwurfsfrage zu beantworten — eine lauffähige Terminal-App für Zustands-/Logikfragen oder mehrere radikal verschiedene UI-Varianten, umschaltbar auf einer Route.
+- **[diagnosing-bugs-de](./skills/engineering/diagnosing-bugs-de/SKILL.md)** — Disziplinierte Diagnose-Schleife für harte Bugs und Performance-Regressionen: reproduzieren → minimieren → Hypothesen bilden → instrumentieren → beheben → Regressionstest.
+- **[research-de](./skills/engineering/research-de/SKILL.md)** — Untersucht eine Frage anhand vertrauenswürdiger Primärquellen und hält die Ergebnisse als Markdown-Datei mit Quellenangaben im Repo fest, ausgeführt als Hintergrund-Agent.
+- **[tdd-de](./skills/engineering/tdd-de/SKILL.md)** — Testgetriebene Entwicklung mit Rot-Grün-Refactor-Schleife. Baut Features oder behebt Bugs, einen vertikalen Slice nach dem anderen.
+- **[domain-modeling-de](./skills/engineering/domain-modeling-de/SKILL.md)** — Baut und schärft das Domänenmodell eines Projekts aktiv — hinterfragt Begriffe gegen das Glossar, prüft mit Randfall-Szenarien unter Druck und aktualisiert `CONTEXT.md` und ADRs laufend.
+- **[codebase-design-de](./skills/engineering/codebase-design-de/SKILL.md)** — Gemeinsame Disziplin und gemeinsames Vokabular für den Entwurf tiefer Module: viel Verhalten hinter einer kleinen Schnittstelle, platziert an einer sauberen Naht, testbar durch diese Schnittstelle.
+- **[code-review-de](./skills/engineering/code-review-de/SKILL.md)** — Review des Diffs seit einem festen Punkt entlang zweier Achsen: **Standards** (hält es die Coding-Standards des Repos plus eine Fowler-Smell-Grundlinie ein?) und **Spec** (setzt es das ursprüngliche Issue/PRD getreu um?), ausgeführt als parallele Sub-Agenten, damit keiner den anderen verunreinigt.
+- **[resolving-merge-conflicts-de](./skills/engineering/resolving-merge-conflicts-de/SKILL.md)** — Arbeitet einen laufenden git-Merge- oder Rebase-Konflikt Hunk für Hunk ab, löst nach Absicht auf, zurückverfolgt zur Primärquelle jeder Seite, und bringt die Operation zu Ende — nie `--abort`.
 
-### Productivity
+### Produktivität
 
-General workflow tools, not code-specific.
+Allgemeine Arbeitswerkzeuge, nicht codespezifisch.
 
 **User-invoked**
 
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)** — Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved.
-- **[handoff](./skills/productivity/handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work.
-- **[teach](./skills/productivity/teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[writing-great-skills](./skills/productivity/writing-great-skills/SKILL.md)** — Reference for writing and editing skills well: the vocabulary and principles that make a skill predictable.
+- **[grill-me-de](./skills/productivity/grill-me-de/SKILL.md)** — Lass dich unerbittlich zu einem Plan oder Entwurf interviewen, bis jeder Zweig des Entscheidungsbaums aufgelöst ist.
+- **[handoff-de](./skills/productivity/handoff-de/SKILL.md)** — Verdichtet das laufende Gespräch zu einem Übergabedokument, damit ein anderer Agent die Arbeit fortsetzen kann.
+- **[teach-de](./skills/productivity/teach-de/SKILL.md)** — Bringt dem Nutzer über mehrere Sitzungen eine neue Fähigkeit oder ein Konzept bei und nutzt dabei das aktuelle Verzeichnis als zustandsbehafteten Lern-Arbeitsbereich.
+- **[writing-great-skills-de](./skills/productivity/writing-great-skills-de/SKILL.md)** — Referenz dafür, Skills gut zu schreiben und zu überarbeiten: das Vokabular und die Prinzipien, die einen Skill vorhersagbar machen.
 
 **Model-invoked**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)** — Interview the user relentlessly about a plan, decision, or idea until every branch of the decision tree is resolved. The reusable loop behind `grill-me` and `grill-with-docs`.
+- **[grilling-de](./skills/productivity/grilling-de/SKILL.md)** — Interviewt den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder einer Idee, bis jeder Zweig des Entscheidungsbaums aufgelöst ist. Die wiederverwendbare Schleife hinter `grill-me-de` und `grill-with-docs-de`.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement (DE)"
+  short_description: "Arbeit aus Spec oder Tickets umsetzen"
+policy:
+  allow_implicit_invocation: false

@@ -1,24 +1,26 @@
-Skills are organized into bucket folders under `skills/`:
+Dieses Repo ist die deutsche Fassung von [`mattpocock/skills`](https://github.com/mattpocock/skills). Jeder übersetzte Skill trägt den Suffix `-de` — sowohl im Ordnernamen als auch im Frontmatter-`name`, die laut Agent-Skills-Standard übereinstimmen müssen. Skill-Namen bleiben ansonsten englisch (Eigennamen werden nicht übersetzt); alle Anweisungen, Beschreibungen und Doku sind auf Deutsch. Die verbindlichen Begriffsentscheidungen stehen in [.agents/uebersetzung-glossar.md](./.agents/uebersetzung-glossar.md) — schlag dort nach, bevor du einen tragenden Begriff neu übersetzt.
 
-- `engineering/` — daily code work
-- `productivity/` — daily non-code workflow tools
-- `misc/` — kept around but rarely used, not promoted
-- `personal/` — tied to my own setup, not promoted
-- `in-progress/` — drafts not yet ready to ship
-- `deprecated/` — no longer used
+Skills sind in Bucket-Ordner unter `skills/` einsortiert:
 
-Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `personal/`, `in-progress/`, and `deprecated/` must not appear in either.
+- `engineering/` — tägliche Arbeit am Code
+- `productivity/` — tägliche Arbeitswerkzeuge ohne Code
+- `misc/` — aufbewahrt, aber selten genutzt, nicht ausgeliefert
+- `personal/` — an ein persönliches Setup gebunden, nicht ausgeliefert
+- `in-progress/` — Entwürfe, noch nicht auslieferungsreif (englisch, ohne `-de`)
+- `deprecated/` — nicht mehr genutzt (englisch, ohne `-de`)
 
-The repo is also its own single-plugin Claude Code marketplace: `.claude-plugin/marketplace.json` lists the one `mattpocock-skills` plugin. When bumping the release version, keep `.claude-plugin/plugin.json`'s `version` in sync with `package.json`'s — Claude uses the plugin `version` to decide when installed users see an update. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+Jeder Skill in `engineering/` oder `productivity/` (den **ausgelieferten** Buckets) muss einen Verweis im obersten `README.md` und einen Eintrag im `skills`-Array von `.claude-plugin/plugin.json` haben (das Claude-Code-Plugin liefert genau den ausgelieferten Satz aus). Skills in `misc/`, `personal/`, `in-progress/` und `deprecated/` dürfen in keinem von beiden auftauchen.
 
-Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
+Das Repo ist zugleich sein eigener Claude-Code-Marketplace mit einem Plugin: `.claude-plugin/marketplace.json` listet das eine Plugin `mattpocock-skills-de`. Hältst du eine Release-Version fest, halte die `version` in `.claude-plugin/plugin.json` mit der aus `package.json` im Gleichstand — Claude entscheidet anhand der Plugin-`version`, wann installierte Nutzer ein Update sehen. Führe `claude plugin validate . --strict` aus, nachdem du eines der beiden Manifeste angefasst hast. Warum es ein Claude-Plugin gibt, aber (noch) keines für Codex, steht in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
 
-Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`. The promoted buckets' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted bucket `README.md`s (`misc/`, `personal/`) use a flat list.
+Jeder Skill-Eintrag im obersten `README.md` muss den Skill-Namen mit seiner `SKILL.md` verlinken.
 
-Skills in `engineering/` and `productivity/` also have a human-facing docs page at `docs/<bucket>/<skill-name>.md` (the docs tree mirrors those two bucket folders under `skills/`). The published URL is `https://aihero.dev/skills-<skill-name>` regardless of bucket — the docs path is repo organisation only. When you add, rename, or change the behaviour of a skill in `engineering/` or `productivity/`, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md). Skills in the non-promoted buckets (`misc/`, `personal/`, `in-progress/`, `deprecated/`) get **no** docs page.
+Jeder Bucket-Ordner hat ein `README.md`, das jeden Skill des Buckets mit einer einzeiligen Beschreibung auflistet, wobei der Skill-Name auf seine `SKILL.md` verlinkt. Die `README.md`s der ausgelieferten Buckets und das oberste `README.md` gruppieren die Einträge nach **User-invoked** und **Model-invoked**; die `README.md`s der übrigen Buckets (`misc/`, `personal/`) nutzen eine flache Liste.
 
-Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
+Skills in `engineering/` und `productivity/` haben außerdem eine menschenlesbare Doku-Seite unter `docs/<bucket>/<skill-name>.md` (der Doku-Baum spiegelt diese beiden Bucket-Ordner unter `skills/`). Wenn du einen Skill in `engineering/` oder `productivity/` hinzufügst, umbenennst oder sein Verhalten änderst, erzeuge oder synchronisiere seine Doku-Seite gemäß [.agents/writing-docs.md](./.agents/writing-docs.md). Skills in den übrigen Buckets (`misc/`, `personal/`, `in-progress/`, `deprecated/`) bekommen **keine** Doku-Seite.
 
-[`ask-matt`](./skills/engineering/ask-matt/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `ask-matt`'s `SKILL.md` and update it so the map stays accurate — a new skill it never mentions, or a stale one it still routes to, is a router that lies.
+Jede `SKILL.md` ist entweder user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, nur vom Menschen erreichbar) oder model-invoked (vom Modell oder vom Nutzer erreichbar). Siehe [.agents/invocation.md](./.agents/invocation.md).
 
-To (re)link every skill into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill.
+[`ask-matt-de`](./skills/engineering/ask-matt-de/SKILL.md) ist der Router, der jeden nutzererreichbaren Skill und ihre Beziehungen kartiert. Derselbe Auslöser, der eine Doku-Seite neu synchronisiert, gilt auch hier: Wann immer du einen nutzererreichbaren Skill hinzufügst, umbenennst, entfernst oder änderst, wie er in die Abläufe passt, lies die `SKILL.md` von `ask-matt-de` erneut und aktualisiere sie, damit die Karte stimmt — ein neuer Skill, den sie nie erwähnt, oder ein veralteter, auf den sie noch leitet, ist ein Router, der lügt.
+
+Um jeden Skill in die lokalen Skill-Verzeichnisse der Harnesses zu verlinken (`~/.claude/skills`, `~/.agents/skills`), führe `scripts/link-skills.sh` aus. Jeder Eintrag ist ein Symlink in dieses Repo, ein `git pull` hält die installierten Skills also aktuell; führ das Skript nach dem Hinzufügen, Entfernen oder Umbenennen eines Skills erneut aus.

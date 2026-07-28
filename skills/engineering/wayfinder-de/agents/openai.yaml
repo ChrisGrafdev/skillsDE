@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wayfinder (DE)"
+  short_description: "Ein großes Vorhaben als Entscheidungs-Tickets kartieren"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,3 @@
+interface:
+  display_name: "TDD (DE)"
+  short_description: "Testgetrieben im Rot-Grün-Refactor"

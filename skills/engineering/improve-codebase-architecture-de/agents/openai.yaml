@@ -1,0 +1,5 @@
+interface:
+  display_name: "Improve Codebase Architecture (DE)"
+  short_description: "Architekturverbesserungen finden und grillen"
+policy:
+  allow_implicit_invocation: false
