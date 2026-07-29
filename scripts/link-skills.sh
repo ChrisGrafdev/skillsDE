@@ -16,13 +16,34 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 
 # Die Skills des Repos einmal einsammeln, dann in jedes Ziel verlinken.
+#
+# Verlinkt werden ausschließlich Skills mit `-de`-Suffix. Das ist der Grund:
+# Die Skill-Verzeichnisse der Harnesses sind ein flacher Namensraum, den sich
+# dieses Repo mit dem englischen Original teilt. Ein Skill ohne Suffix würde
+# den gleichnamigen des Originals überschreiben — der Filter macht diese
+# Kollision unmöglich, statt sich darauf zu verlassen, dass gerade nichts
+# Unübersetztes im Repo liegt. Übersetzt du einen neuen Skill, bekommt er den
+# Suffix und wird damit automatisch mitverlinkt.
 names=()
 srcs=()
+skipped=()
 while IFS= read -r -d '' skill_md; do
   src="$(dirname "$skill_md")"
-  names+=("$(basename "$src")")
-  srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
+  name="$(basename "$src")"
+  case "$name" in
+    *-de)
+      names+=("$name")
+      srcs+=("$src")
+      ;;
+    *)
+      skipped+=("$name")
+      ;;
+  esac
+done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -print0)
+
+if [ ${#skipped[@]} -gt 0 ]; then
+  echo "übersprungen (kein -de-Suffix, würde mit dem englischen Original kollidieren): ${skipped[*]}" >&2
+fi
 
 for DEST in "${DESTS[@]}"; do
   # Ist $DEST ein Symlink, der in dieses Repo zeigt, würden wir die Symlinks der

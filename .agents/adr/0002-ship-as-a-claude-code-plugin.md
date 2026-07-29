@@ -26,3 +26,11 @@ Die einzigen robusten Wege, Codex einen einzelnen Pfad mit ausschließlich ausge
 
 - Jeder ausgelieferte Skill hat einen Eintrag im `skills`-Array von `.claude-plugin/plugin.json` (das galt bereits als Regel in `CLAUDE.md`; nun steuert es zusätzlich den Inhalt des Plugins).
 - Die `version` in `.claude-plugin/plugin.json` folgt der Version aus `package.json` — beide beim Release gemeinsam hochzählen. Claude entscheidet anhand der Plugin-`version`, wann installierte Nutzer ein Update sehen.
+
+## Nachtrag: Abweichung in der deutschen Fassung
+
+Die Analyse oben beschreibt den Stand des englischen Originals, in dem `skills/` sechs Buckets trug. Die deutsche Fassung hat `in-progress/` und `deprecated/` entfernt: Ihre Skills waren unübersetzt, trugen also keinen `-de`-Suffix und hätten im flachen Skill-Verzeichnis der Harnesses mit den gleichnamigen des Originals kollidiert — was die parallele Installation beider Sets unmöglich gemacht hätte.
+
+Für die Codex-Entscheidung ändert das nichts: `misc/` und `personal/` bleiben nicht ausgelieferte Buckets unter `skills/`, ein einzelner Pfad im Codex-Manifest würde sie also weiterhin mit ausliefern. Die Vertagung steht.
+
+Kleiner geworden ist nur der Wirkungsradius von Weg (a), einer Umstrukturierung auf ausschließlich ausgelieferte Skills: Statt vier nicht ausgelieferter Buckets wären jetzt zwei zu verschieben, und der lokale Entwicklungsablauf hängt nicht mehr an `in-progress/`.
