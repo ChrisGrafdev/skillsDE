@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Spec (DE)"
+  short_description: "Ein Gespräch in eine Spec verwandeln"
+policy:
+  allow_implicit_invocation: false

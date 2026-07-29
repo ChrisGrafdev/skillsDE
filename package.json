@@ -1,11 +1,11 @@
 {
-  "name": "mattpocock-skills",
-  "version": "1.1.0",
+  "name": "mattpocock-skills-de",
+  "version": "1.2.0",
   "private": true,
-  "description": "Matt Pocock's agent skills for real engineering",
+  "description": "Deutsche Fassung von Matt Pococks Agent-Skills für echte Entwicklungsarbeit",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mattpocock/skills"
+    "url": "https://github.com/ChrisGrafdev/skillsDE"
   },
   "license": "MIT",
   "scripts": {

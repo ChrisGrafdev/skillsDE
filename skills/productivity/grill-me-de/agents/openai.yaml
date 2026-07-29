@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill Me (DE)"
+  short_description: "Einen Plan per Interview schärfen"
+policy:
+  allow_implicit_invocation: false

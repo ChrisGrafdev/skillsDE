@@ -1,8 +1,8 @@
 # Misc
 
-Tools I keep around but rarely use — not promoted in the plugin.
+Werkzeuge, die aufbewahrt, aber selten genutzt werden — nicht im Plugin ausgeliefert.
 
-- **[git-guardrails-claude-code](./git-guardrails-claude-code/SKILL.md)** — Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, etc.) before they execute.
-- **[migrate-to-shoehorn](./migrate-to-shoehorn/SKILL.md)** — Migrate test files from `as` type assertions to @total-typescript/shoehorn.
-- **[scaffold-exercises](./scaffold-exercises/SKILL.md)** — Create exercise directory structures with sections, problems, solutions, and explainers.
-- **[setup-pre-commit](./setup-pre-commit/SKILL.md)** — Set up Husky pre-commit hooks with lint-staged, Prettier, type checking, and tests.
+- **[git-guardrails-claude-code-de](./git-guardrails-claude-code-de/SKILL.md)** — Richtet Claude-Code-Hooks ein, die gefährliche git-Befehle (push, reset --hard, clean usw.) vor der Ausführung blockieren.
+- **[migrate-to-shoehorn-de](./migrate-to-shoehorn-de/SKILL.md)** — Migriert Testdateien von `as`-Typzusicherungen zu @total-typescript/shoehorn.
+- **[scaffold-exercises-de](./scaffold-exercises-de/SKILL.md)** — Legt Verzeichnisstrukturen für Übungen an, mit Abschnitten, Aufgaben, Lösungen und Erklärstücken.
+- **[setup-pre-commit-de](./setup-pre-commit-de/SKILL.md)** — Richtet Husky-Pre-Commit-Hooks mit lint-staged, Prettier, Typprüfung und Tests ein.

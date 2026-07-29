@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask Matt (DE)"
+  short_description: "Den passenden Skill oder Ablauf finden"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill with Docs (DE)"
+  short_description: "Einen Entwurf grillen und die Doku schreiben"
+policy:
+  allow_implicit_invocation: false

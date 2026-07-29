@@ -1,0 +1,5 @@
+interface:
+  display_name: "Edit Article (DE)"
+  short_description: "Einen Entwurf umbauen und straffen"
+policy:
+  allow_implicit_invocation: false

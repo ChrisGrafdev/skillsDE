@@ -1,0 +1,5 @@
+interface:
+  display_name: "Handoff (DE)"
+  short_description: "Ein Gespräch zu einer Übergabe verdichten"
+policy:
+  allow_implicit_invocation: false

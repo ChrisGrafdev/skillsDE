@@ -1,0 +1,3 @@
+interface:
+  display_name: "Setup Pre-Commit (DE)"
+  short_description: "Qualitätsprüfungen vor dem Commit ergänzen"

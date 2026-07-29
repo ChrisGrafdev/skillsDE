@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnosing Bugs (DE)"
+  short_description: "Harte Bugs und Regressionen diagnostizieren"

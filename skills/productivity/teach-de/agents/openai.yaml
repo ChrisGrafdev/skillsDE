@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach (DE)"
+  short_description: "Ein Konzept im geführten Arbeitsbereich lernen"
+policy:
+  allow_implicit_invocation: false
